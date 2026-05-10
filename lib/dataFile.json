@@ -1,0 +1,61 @@
+
+
+{
+
+    "Login": {
+
+        "userName": "virat",
+        "mail": "digemev467@poisonword.com",
+        "password": "Digemev467@",
+        "headerText": "Log in"
+        
+    },
+
+
+    "homePage":{
+        
+        
+
+    },
+
+    "practicePage": {
+         "url" : "https://rahulshettyacademy.com/practice",
+         "title" : "QA Automation Practice Sites | Playwright, Selenium & API Testing",
+         "pageHeaderText": "Master QA Testing Through Practice",
+         "selectedTab_AttributeName": "aria-selected",
+         "selectedTab_AttributeValue": "true"
+    },
+
+    "clientDashBoardPage": {
+        "url": "https://rahulshettyacademy.com/client/#/dashboard/dash",
+        "title": "\"Let's Shop\"",
+        "pageHeaderText": "Automation Practice",
+        "searchInvalidProduct": "sunglass",
+        "searchValidProduct": "IPHONE 13 PRO",
+        "invalidResult": "Showing 0 results   | " 
+    },
+
+    "myCartPage": {
+        "url": "https://rahulshettyacademy.com/client/#/dashboard/cart",
+        "pageHeaderText": "My Cart",
+        "selectedCartProduct": "iphone 13 pro"
+    },
+    
+    "paymentPage": {
+        "url": "https://rahulshettyacademy.com/client/#/dashboard/cart",
+        "pageHeaderText": "Payment Method",
+        "selectedCartProduct": "iphone 13 pro",
+        "PersonalInfoHeader": "Personal Information",
+        "ShippingInfoHeader": "Shipping Information",
+        "defaultCCNumber": "4542 9931 9292 2293",
+        "monthOfExperyDate": "07",
+        "dayOfExperyDate": "12",
+        "cvv": "7621",
+        "nameOnCard": "Virat",
+        "coupon": "S2826",
+        "invalidCoupon": "* Invalid Coupon",
+        "selectCounty": "portugal",
+        "selectCounty1": "india",
+        "orderSuccessfulMsg": "Thankyou for the order."
+    }    
+}
