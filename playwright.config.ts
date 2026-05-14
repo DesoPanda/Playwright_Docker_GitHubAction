@@ -29,7 +29,7 @@ export default defineConfig({
     baseURL: 'https://rahulshettyacademy.com',
 
     trace: 'on',
-    headless: false,
+    headless: true,
     screenshot: 'on',
     video: 'on',
     launchOptions: {

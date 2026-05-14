@@ -6,3 +6,7 @@ node_modules/
 /blob-report/
 /playwright/.cache/
 /playwright/.auth/
+/Dockerfile copy
+/Dockerfile copy2
+/Dockerfile copy3
+/example.spec.test

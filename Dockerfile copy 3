@@ -1,0 +1,27 @@
+# Use the recommended Playwright base image
+FROM mcr.microsoft.com/playwright:v1.60.0-noble
+
+WORKDIR /app
+
+# Copy package files
+COPY package.json package-lock.json ./
+
+# Install Playwright pinned to 1.55.1
+RUN npm install @playwright/test@1.55.1 \
+RUN npm install @playwright/test@1.55.1 \
+    && npm cache clean --force
+
+# Remove baked-in browsers (from 1.60)
+RUN rm -rf /root/.cache/ms-playwright
+
+# Install only Chromium for 1.55.1
+RUN npx playwright install chromium
+
+# Copy project code
+COPY . .
+
+# Ensure Playwright knows where browsers are cached
+ENV PLAYWRIGHT_BROWSERS_PATH=/root/.cache/ms-playwright
+
+# Run your test script
+CMD ["npm", "run", "test_clientDashBoard"]

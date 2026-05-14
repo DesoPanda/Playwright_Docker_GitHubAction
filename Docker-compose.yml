@@ -1,0 +1,13 @@
+version: "3.9"
+
+services:
+  playwright:
+    image: playwright-test        # use the image you built once
+    build:
+      context: .                  # only needed if you want to rebuild manually
+      dockerfile: Dockerfile
+    working_dir: /app
+    volumes:
+      - .:/app                    # mount your local project folder
+      - ./playwright-report:/app/playwright-report  # persist reports locally
+    command: npm run test_clientDashBoard

@@ -3,6 +3,7 @@ import { PracticePage } from '../Pages/practicePage';
 import { ClientDashBoardPage } from '../Pages/clientDashboardPage';
 import { CommonFunction as common, CommonFunction } from '../lib/commonFunction';
 import dataFile from '../lib/dataFile.json';
+import { log } from 'console';
 
 
 test('Test Practice Page', { tag: '@practicePage_UiTest' }, async ({ page, context }) => {
@@ -76,7 +77,7 @@ test('Test Practice Page', { tag: '@practicePage_UiTest' }, async ({ page, conte
             //......myCart Page
             //click on cart To nevigate to MyCartPage
             const myCartPage = await clientDashBoardPage.clickOnMyCartPage();
-      
+
             expect(myCartPage.getMyCartUrl()).toBe(dataFile.myCartPage.url);
             await expect(myCartPage.getHeaderTextLocator()).toHaveText(dataFile.myCartPage.pageHeaderText);
 
@@ -97,7 +98,7 @@ test('Test Practice Page', { tag: '@practicePage_UiTest' }, async ({ page, conte
             await billingPage.selectExpiryDate();
             await billingPage.fillCvv()
             await billingPage.fillNameOnCard();
-            
+
             //verify wrongCoupon
             // await billingPage.fillCoupon();
             // await expect(billingPage.getInvalidCouponLocator()).toHaveText(dataFile.paymentPage.invalidCoupon);
@@ -124,29 +125,34 @@ test('Test Practice Page', { tag: '@practicePage_UiTest' }, async ({ page, conte
             await billingPage.clickOnOrderHistoryPage()  */
 
       }
-      // test.step()
-      test('' , async({page})=> {
+});
 
-            //whenever we have requirement of UI test + API mix wise testing coz we are using page frixture here 
-            const APIRequestContext= page.request;  //page level
-            await APIRequestContext.post('', {headers:{'': ''}});
+test('Test Code Changes AUto Updated The Docker Container', async ({ page }) => {
+      await page.goto('https://www.youtube.com/');
+      expect(await page.title()).toBe('YouTube');
+      log('Successfully updated without creating Image again.....')
 
-            //context level
-            const browserContext= page.context();
-            const APIRequestContext1= browserContext.request;
-            
-      });
+})
 
-      test('UI Test + API test But No Dependenecy On UI' , async({playwright})=> {
+test.skip('UI Test + API test But No Dependenecy On UI', async ({ playwright }) => {
 
-           const apiRequest= playwright.request;
-           const apiRequestContext= await apiRequest.newContext({baseURL: 'google.com', extraHTTPHeaders: {'contentType': 'app'}});
+      const apiRequest = playwright.request;
+      const apiRequestContext = await apiRequest.newContext({ baseURL: 'google.com', extraHTTPHeaders: { 'contentType': 'app' } });
 
-           const apiResponse= await apiRequestContext.post( './user',{headers: {'type-Content': 'typecombo'}})
+      const apiResponse = await apiRequestContext.post('./user', { headers: { 'type-Content': 'typecombo' } })
 
       //      await (await apiRequest.newContext()).post('', {headers: {'' : ''}});
-      })
+})
+// test.step()
 
+test.skip('UI Test + API test But Dependenecy On UI', async ({ page }) => {
 
-      
-});
+      //whenever we have requirement of UI test + API mix wise testing coz we are using page frixture here 
+      const APIRequestContext = page.request;  //page level
+      await APIRequestContext.post('', { headers: { '': '' } });
+
+      //context level
+      const browserContext = page.context();
+      const APIRequestContext1 = browserContext.request;
+
+});   
